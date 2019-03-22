@@ -14,9 +14,9 @@
 
 ### READ OUTPUT
 - Constraints are defined in the reactive form Activator []-> Target, where both Activator and Target are arbitrary LTLpf formulas. Only a subset of DECLARE contraints are used for now.
+- Regardless of the input log, the output events are encoded in characters like "A","B","C",...
 - the result is a 3D matrix of bytes to be read as follows:
 for each trace -> for each constraint -> for each event of the trace -> byte result = [activator evaluation of (event;constraint;trace)][target evaluation of (event;constraint;trace)]
-
 - Each byte stores the results of both Activator and target eveluation of a given constraint in a specific trace for a specific event.
 The left bit is for the activator, the right bit for the target,i.e.,[activator-bit][target-bit]
 In details:
@@ -30,7 +30,7 @@ e.g.
 ```Json
 {
 	"TRACE-1": [
-		{"DECLARE-CONSTRAINT(VARIABLE1, VAR2, ...)": [ {"EVENT-1": BYTE},{"EVENT2": BYTE},... ]},
+		{"DECLARE-CONSTRAINT(VARIABLE1, VAR2, ...)": [ {"EVENT-1": 0},{"EVENT2": 1},... ]},
 
 	],
 	
@@ -41,4 +41,4 @@ e.g.
 ```
 
 Notes:
-- "test-Janus-offline.xes" is actually the [SEPSIS](https://data.4tu.nl/repository/uuid:915d2bfb-7e84-49ad-a286-dc35f063a460) event log
+- "test-Janus-offline.xes" in the distributed zip is actually the [SEPSIS](https://data.4tu.nl/repository/uuid:915d2bfb-7e84-49ad-a286-dc35f063a460) event log
