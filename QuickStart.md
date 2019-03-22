@@ -1,18 +1,18 @@
 # Quick-Start 
-(or How to play around with Janus and understand the I/O)
+## (or How to play around with Janus and understand the I/O)
 =============================================
-###QUICK-RUN
+### QUICK-RUN
 - download this [zip](https://www.dropbox.com/s/oxwvxsgf1udbp23/20190322-Janus-dist%5Bplayground%5D.zip?dl=0]). It contains only the essential files to run Janus, i.e., the Jar, a launcher script and 2 example inputs
 - reach the folder where you unzip the program in the terminal
 - use the command "sh test-Janus-offline.sh"
 - find the output in the same folder as "output.json"
 
-###CHANGE INPUT
+### CHANGE INPUT
 - if you want to do tests with hand written traces just modify "test-Janus-offline.txt" file
 - if you want to change the input file, modify the variables "TEST_FOLDER" and "TEST_BASE_NAME" in the script "test-Janus-offline.sh" with the path of the new inputfile 
 - comment/uncomment the "INPUT_FILE" lines depending if your input is a text file or a XES file
 
-###READ OUTPUT
+### READ OUTPUT
 - Constraints are defined in the reactive form Activator []-> Target, where both Activator and Target are arbitrary LTLpf formulas. Only a subset of DECLARE contraints are used for now.
 - the result is a 3D matrix of bytes to be read as follows:
 for each trace -> for each constraint -> for each event of the trace -> byte result = [activator evaluation of (event;constraint;trace)][target evaluation of (event;constraint;trace)]
