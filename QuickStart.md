@@ -2,7 +2,7 @@
 ## (or How to play around with Janus and understand the I/O)
 =============================================
 ### QUICK-RUN
-- download this [zip](https://www.dropbox.com/s/oxwvxsgf1udbp23/20190322-Janus-dist%5Bplayground%5D.zip?dl=0]). It contains only the essential files to run Janus, i.e., the Jar, a launcher script and 2 example inputs
+- download this [zip](https://www.dropbox.com/s/b6uzv6nhlpywlrd/20190322-Janus-dist%5Bplayground%5D.zip?dl=0). It contains only the essential files to run Janus, i.e., the Jar, a launcher script and 2 example inputs
 - reach the folder where you unziped the program in the terminal
 - use the command "sh test-Janus-offline.sh"
 - find the output in the same folder as "output.json"
