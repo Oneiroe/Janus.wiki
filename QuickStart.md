@@ -20,7 +20,7 @@ This is the expected command to launch the Janus mining:
     `java -cp Janus.jar ${JANUS_MAINCLASS} -iLF ${INPUT_LOG} -s ${SUPPORT} -c ${CONFIDENCE}`
 where:
 - JANUS_MAINCLASS can be either "minerful.JanusMinerStarter" or "minerful.JanusOfflineMinerStarter", respectively the classic online-ready algorithm and the offline faster one
-- INPUT_LOG the path to the input log file. If the file is a TXT text file add the following option "-iE strings"
+- INPUT_LOG the path to the input log file. If the file is a TXT text file add the following option "-iLE strings"
 - SUPPORT/CONFIDENCE thresholds of the respective measures. It is expected a real number between 0.0 and 1.0
 
 This is the expected command to launch the Janus model checking:
@@ -28,7 +28,7 @@ This is the expected command to launch the Janus model checking:
     `java -cp Janus.jar $JANUS_MAINCLASS -iLF ${INPUT_LOG} -iME json -iMF ${INPUT_MODEL} -JSON ${OUTPUT_FILE}`
 where:
 - JANUS_MAINCLASS is "minerful.JanusModelCheckStarter"
-- INPUT_LOG the path to the input log file. If the file is a TXT text file add the following option "-iE strings"
+- INPUT_LOG the path to the input log file. If the file is a TXT text file add the following option "-iLE strings"
 - INPUT_MODEL the path to the JSON file containing the model to check
 - OUTPUT_FILE the path where to save the results as a JSON file
 
