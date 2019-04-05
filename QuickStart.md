@@ -2,7 +2,7 @@
 How to play around with Janus and understand the I/O
 
 ### QUICK-RUN
-- download this [zip](https://www.dropbox.com/s/5cvpn655u2hrmus/20190404-Janus-dist.zip?dl=0). It contains only the essential files to run Janus, i.e., the Jar, launcher scripts and 2 example inputs
+- download this [zip](https://www.dropbox.com/s/8qwtvex8hd03cac/20190405-Janus-dist.zip?dl=0). It contains only the essential files to run Janus, i.e., the Jar, launcher scripts and 2 example inputs
 - reach the folder where you unzip the program in the terminal
 - for mining
     - use the command "sh start-Janus-mining.sh"
