@@ -50,21 +50,31 @@ In details:
 e.g.
 ```Json
 {
-	"TRACE-1":
+	"TRACE-1":[
 		{
             "DECLARE-CONSTRAINT-A(VARIABLE1, VAR2, ...)": [ {"EVENT-1": BYTE},{"EVENT2": BYTE},... ]
             "Support": S.S
             "Confidence": C.C
             "Lovinger": L.L
 		},
-	
-	"TRACE-2":
 		{
-            "DECLARE-CONSTRAINT-B(...)": [ ... ]
+		    "DECLARE-CONSTRAINT-B(...)": [ ... ]
+            "Support": ...
+            "Confidence": ...
+            "Lovinger": ...,
+        },
+        {...}
+	],
+	
+	"TRACE-2":[
+		{
+            "DECLARE-CONSTRAINT-A(...)": [ ... ]
             "Support": ...
             "Confidence": ...
             "Lovinger": ...
 		},
+		{...}
+	],
 	...
 }
 ```
