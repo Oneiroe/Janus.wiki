@@ -25,13 +25,19 @@ where:
 
 This is the expected command to launch the Janus measurement framework:
 
-    `java -cp Janus.jar $JANUS_MAINCLASS -iLF ${INPUT_LOG} -iME json -iMF ${INPUT_MODEL} -JSON ${OUTPUT_FILE}`
+    `java -cp Janus.jar $JANUS_MAINCLASS -iLF ${INPUT_LOG} -iLE ${LOG_ENCODING} -iMF ${INPUT_MODEL} -iME ${MODEL_ENCODING} -oCSV ${OUTPUT_FILE_CSV} -oJSON ${OUTPUT_FILE_JSON}`
 where:
 - JANUS_MAINCLASS is "minerful.JanusModelCheckStarter"
-- INPUT_LOG the path to the input log file. If the file is a TXT text file add the following option "-iLE strings"
-- INPUT_MODEL the path to the JSON file containing the model to check
-- OUTPUT_FILE the path where to save the results as a JSON file
+- INPUT_LOG the path to the input log file.
+- LOG_ENCODING the format of the log.
+- INPUT_MODEL the path to the file containing the model to check.
+- MODEL_ENCODING the format of the model.
+- OUTPUT_FILE_JSON the path where to save the results as a JSON files.
+- OUTPUT_FILE_CSV the path where to save the results as a CSV files.
 
+The measurement command returns in output two files. For example given OUTPUT_FILE_CSV="output":
+- output.csv : contains the bit evaluation of each event and the measures for each trace
+- output.csvAggregatedMeasures.CSV : the statistics of the trace measures over the entire log
 
 ### EXPLANATION OF MEASURES OUTPUT
 - Janus uses constraints defined in a reactive form "Activator []-> Target", where both Activator and Target are arbitrary LTLpf formulas. Only a subset of DECLARE constraints is used for now.
@@ -47,7 +53,7 @@ In details:
      *  3 -> 11 -> Activator: True,  Target: True
 - Based on the single events evaluation, it is reported a set of measures for the each trace and constraint (Support, Confidence, Lovinger's measure, ...)
 
-e.g.
+e.g. Json output
 ```Json
 {
 	"TRACE-1":[
