@@ -23,7 +23,7 @@ where:
 - INPUT_LOG the path to the input log file. If the file is a TXT text file add the following option "-iLE strings"
 - SUPPORT/CONFIDENCE thresholds of the respective measures. It is expected a real number between 0.0 and 1.0
 
-This is the expected command to launch the Janus model checking:
+This is the expected command to launch the Janus measurement framework:
 
     `java -cp Janus.jar $JANUS_MAINCLASS -iLF ${INPUT_LOG} -iME json -iMF ${INPUT_MODEL} -JSON ${OUTPUT_FILE}`
 where:
@@ -33,7 +33,7 @@ where:
 - OUTPUT_FILE the path where to save the results as a JSON file
 
 
-### EXPLANATION OF MODEL CHECKING OUTPUT
+### EXPLANATION OF MEASURES OUTPUT
 - Janus uses constraints defined in a reactive form "Activator []-> Target", where both Activator and Target are arbitrary LTLpf formulas. Only a subset of DECLARE constraints is used for now.
 - For readability, regardless of the input log, the output events are encoded in characters like "A", "B", "C",...
 - The result is a 3D matrix of bytes to be read as follows:
@@ -52,16 +52,18 @@ e.g.
 {
 	"TRACE-1":[
 		{
-            "DECLARE-CONSTRAINT-A(VARIABLE1, VAR2, ...)": [ {"EVENT-1": BYTE},{"EVENT2": BYTE},... ]
+            "DECLARE-CONSTRAINT-A(VARIABLE1, VAR2, ...)": [ {"EVENT1": BYTE},{"EVENT2": BYTE},... ]
             "Support": S.S
             "Confidence": C.C
             "Lovinger": L.L
+            "...": ...
 		},
 		{
 		    "DECLARE-CONSTRAINT-B(...)": [ ... ]
             "Support": ...
             "Confidence": ...
             "Lovinger": ...,
+            "...": ...
         },
         {...}
 	],
@@ -72,6 +74,7 @@ e.g.
             "Support": ...
             "Confidence": ...
             "Lovinger": ...
+            "...": ...
 		},
 		{...}
 	],
@@ -80,6 +83,8 @@ e.g.
 ```
 
 ### Notes:
+- The measurement framework main class is named "ModelCheck" for historical reason, but it will be refactored in the future.
+
 SEPSIS event log
 - doi:10.4121/uuid:915d2bfb-7e84-49ad-a286-dc35f063a460
 - url: https://data.4tu.nl/repository/uuid:915d2bfb-7e84-49ad-a286-dc35f063a460

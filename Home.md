@@ -1,1 +1,1 @@
-[TEST] Welcome to the Janus wiki!
+Welcome to the Janus wiki!
