@@ -16,34 +16,71 @@ To show the list of all commands use:
 `-h,--help                                              print help`
 
 Variant analysis specific parameters:
+
 `-iLF1,--in-log-1-file <path>                           path to read the log file from`
+
 `-iLE1,--in-log-1-encoding <language>                   input encoding language {'xes','mxml','strings'}. Default is: 'xes'`
+
 `-iLE2,--in-log-2-encoding <language>                   input encoding language {'xes','mxml','strings'}. Default is: 'xes'`
+
 `-iLF2,--in-log-2-file <path>                           path to read the log file from`
+
 `-oCSV,--out-csv-file <path>                            path to output CSV file`
+
 `-permutations,--number-of-permutations <number>        number of permutations to perform during the statistical test. default: 1000`
+
 `-pValue,--p-value <number>                             p-value threshold for statistical relevance of the results. default: 0.01`
+
 ` -measure,--measure <name>                              measure to use for the comparison of the variants. default: Confidence`
+
 `-measureThreshold,--measure-threshold <number>         threshold to consider the measure relevant. default: 0.0`
+
 `-differenceThreshold,--difference-threshold <number>   threshold for the difference of the variants constraints measurement to be considered relevant, default: 0.01`
+
 `-simplify,--simplification-flag                        Flag if the output rules set shoul dbe simplified according to rules hierarchy. Default: false`
+
 ` -bestNresults,--number-of-best-results <number>        Number of rules to return in among the best results. Default: 10`
+
 `-oKeep,--output-keep                                   keep irrelevant results in output`
 
 If declarative specifications are available:
+
 ` -iMF1,--in-model-1-file <path>                         path to read the file of input model of log 1`
+
 `-iME1,--in-model-1-encoding <language>                 input encoding language {'declare-map','minerful','json'}. Default is: 'json'`
+
 ` -iMF2,--in-model-2-file <path>                         path to read the file of input model of log 2`
+
 ` -iME2,--in-model-2-encoding <language>                 input encoding language {'declare-map','minerful','json'}. Default is: 'json'`
 
 If declarative specifications not available, Discovery Parameters:
+
 ` -s,--support <threshold>                               threshold for support (reliability); it must be a real value ranging from 0.0 to 1.0.  Default is: '0.95'`
+
 ` -c,--confidence <threshold>                            threshold for confidence level (relevance); it must be a real value ranging from 0.0 to 1.0. Default is: '0.25'`
+
 `-oModel1CSV,--save-model-1-as-csv <path>               save discovered model 1 in CSV format into the specified file`
+
 `-oModel1JSON,--save-model-1-as-json <path>             save discovered model 1 in JSON format into the specified file`
+
 `-oModel2CSV,--save-model-2-as-csv <path>               save discovered model 2 in CSV format into the specified file`
+
 `-oModel2JSON,--save-model-2-as-json <path>             save discovered model 2 in JSON format into the specified file`
 
+
+### OUTPUT
+The output is composed of a CSV files with the full detailed results of the program and a TXT files with the best N results in natural language.
+
+The detailed CSV presents the following data:
+
+- Constraint: name of the declarative rule 
+- p_value: p-value of the rule after the permutation test
+- Measure_VAR1: measurement of the rule in LOG1 
+- Measure_VAR2: measurement of the rule in LOG2
+- Absolute Difference: absolute difference between the rule measurements between the logs
+- Natural_Language_Description: natural language description of the result
+
+The TXT file presents the natural language description of the best N results of the CSV files ordered by their absolute difference in decreasing order.
 
 ### REMARKS
 - If no models are given in input for the event logs, the [discovery component](https://github.com/Oneiroe/Janus/wiki/Discovery) will be automatically launched to retrieve such models.
