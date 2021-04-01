@@ -27,7 +27,7 @@ This is the expected command to launch the Janus measurement framework:
 
     `java -cp Janus.jar $JANUS_MAINCLASS -iLF ${INPUT_LOG} -iLE ${LOG_ENCODING} -iMF ${INPUT_MODEL} -iME ${MODEL_ENCODING} -oCSV ${OUTPUT_FILE_CSV} -oJSON ${OUTPUT_FILE_JSON}`
 where:
-- JANUS_MAINCLASS is "minerful.JanusModelCheckStarter"
+- JANUS_MAINCLASS is "minerful.JanusMeasurementsStarter"
 - INPUT_LOG the path to the input log file.
 - LOG_ENCODING the format of the log.
 - INPUT_MODEL the path to the file containing the model to check.

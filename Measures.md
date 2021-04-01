@@ -4,7 +4,7 @@ This is the expected command to launch the Janus measurements:
 
     `java -cp Janus.jar $JANUS_MAINCLASS -iLF ${INPUT_LOG} -iME json -iMF ${INPUT_MODEL} -JSON ${OUTPUT_FILE}`
 where:
-- JANUS_MAINCLASS is "minerful.JanusModelCheckStarter"
+- JANUS_MAINCLASS is "minerful.JanusMeasurementsStarter"
 - INPUT_LOG the path to the input log file. If the file is a TXT text file add the following option "-iLE strings"
 - INPUT_MODEL the path to the JSON file containing the model to check
 - OUTPUT_FILE the path where to save the results as a JSON file
