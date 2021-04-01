@@ -1,22 +1,50 @@
-# Measurememnt Framework for Declarative Specificaions
+# Measurement Framework for Declarative Specificaions
 
-This is the expected command to launch the Janus measurements:
+The measurements component of Janus allows to retrieve a wide range of interestingness measures for the declarative rules composing a model.
+More specifically, Given in input an event log and a declarative specification, the measurement components allows to retrieve:
+- the evaluation of each rule (and the entire model) in each event of the log
+- the measurements of each rule (and the entire model) in each trace and their descriptive statistics of the distribution across the entire log
+- the measurements of each rule (and the entire model) in the entire log
 
-    `java -cp Janus.jar $JANUS_MAINCLASS -iLF ${INPUT_LOG} -iME json -iMF ${INPUT_MODEL} -JSON ${OUTPUT_FILE}`
+### Basic Command
+
+This is the minimal command to launch the Janus measurements component:
+
+    `java -cp Janus.jar minerful.JanusMeasurementsStarter -iLF ${INPUT_LOG} -iME json -iMF ${INPUT_MODEL} -oJSON ${OUTPUT_FILE} -oCSV ${OUTPUT_FILE}`
 where:
-- JANUS_MAINCLASS is "minerful.JanusMeasurementsStarter"
 - INPUT_LOG the path to the input log file. If the file is a TXT text file add the following option "-iLE strings"
 - INPUT_MODEL the path to the JSON file containing the model to check
-- OUTPUT_FILE the path where to save the results as a JSON file
+- OUTPUT_FILE the path where to save the results
 
-#### Optional Parameters
-`-encodeTasksFlag,--flag-encoding-tasks                Flag if the output tasks/events should be encoded`
+`-iLE,--in-log-encoding <language>                     input encoding language {'xes','mxml','strings'}.  Default is: 'xes'`
 
-`-nanLogSkip,--nan-log-skip                            Flag to skip or not NaN values when computing log measures`
+`-iLF,--in-log-file <path>                             path to read the log file from`
+
+`-iME,--input-model-encoding <language>                input model encoding language {'declare-map','minerful','json'} (default: 'minerful')`
+
+`-iMF,--input-model-file <path>                        path of the file from which the process model should be read`
+
+`-oCSV,--save-as-csv <path>                            print results in CSV format into the specified file`
+
+`-oJSON,--save-as-json <path>                          path of the file in which to save the discovered process model as JSON`
+
+#### Parameters
+`-h,--help  print help`
+
+`-encodeTasksFlag,--flag-encoding-tasks       Flag if the output tasks/events should be encoded [Default: False] `
+
+`-nanLogSkip,--nan-log-skip                   Flag to skip or not NaN values when computing trace measures decriptive statistics over the event log [Default: False] `
  
-`-nanTraceSubstitute,--nan-trace-substitute            Flag to substitute or not the NaN values when computing trace measures`
+`-nanTraceSubstitute,--nan-trace-substitute   Flag to substitute or not the NaN values when computing trace measures [Default: False] `
  
-`-nanTraceValue,--nan-trace-value <number>             Value to be substituted to NaN values in trace measures` 
+`-nanTraceValue,--nan-trace-value <number>    Value to be substituted to NaN values in trace measures [Default: False]         ` 
+
+`-lite,--lite-flag                            EXPERIMENTAL Flag to use the space saving data structure`
+
+`-detailsLevel,--details-level <name>                  levels of details of the measures to compute. {event(only events evaluation), trace(only trace measures),
+traceStats(only trace measures log stats), log(only log measures), allTrace(traces measures and their
+stats), allLog(log measures and traces measures stats), all}. Default: all.
+Default is: 'all'`
 
 ### EXPLANATION OF MODEL CHECKING OUTPUT
 - Janus uses constraints defined in a reactive form "Activator []-> Target", where both Activator and Target are arbitrary LTLpf formulas. Only a subset of DECLARE constraints is used for now.
