@@ -46,6 +46,16 @@ traceStats(only trace measures log stats), log(only log measures), allTrace(trac
 stats), allLog(log measures and traces measures stats), all}. Default: all.
 Default is: 'all'`
 
+### OUTPUT
+Through the parameter `-detailsLevel` it is possible to select up to 4 outputs:
+
+- Events evaluation: suffix:`*.[eventsEvaluation].csv/json`
+- Traces measures: suffix:`*.[tracesMeasures].csv/json`
+- Traces measures descriptive statistics: suffix:`*.[tracesMeasuresStats].csv/json`
+- Log measures: suffix:`*.[logMeasures].csv/json`
+
+The supported output formats are Json and CSV (with semicolon delimiter `;`) 
+
 ### EXPLANATION OF MODEL CHECKING OUTPUT
 - Janus uses constraints defined in a reactive form "Activator []-> Target", where both Activator and Target are arbitrary LTLpf formulas. Only a subset of DECLARE constraints is used for now.
 - For readability, regardless of the input log, the output events are encoded in characters like "A", "B", "C",...
@@ -92,6 +102,3 @@ e.g.
 	...
 }
 ```
-
-### Notes:
-- The measurement framework main class is named "ModelCheck" for historical reason, but it will be refactored in the future.
