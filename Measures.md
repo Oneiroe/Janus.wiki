@@ -33,6 +33,8 @@ where:
 
 `-encodeTasksFlag,--flag-encoding-tasks       Flag if the output tasks/events should be encoded [Default: False] `
 
+`-measure,--measure <measure>                 Measure to compute, either a specific one or all the supported ones [Default: all] possible entry:{ all,Support, Confidence, Recall, Lovinger, Specificity,Accuracy, Lift,Leverage, Compliance,Odds Ratio,Gini Index,Certainty factor,Coverage,Prevalence,Added Value, Relative Risk,Jaccard,Ylue Q,Ylue Y,Klosgen,Conviction,Interestingness Weighting Dependency,Collective Strength, Laplace Correction,J Measure,One-way Support,Two-way Support, Two-way Support Variation,Linear Correlation Coefficient,Piatetsky-Shapiro,Cosine,Information Gain, Sebag-Schoenauer,Least Contradiction,Odd Multiplier, Example and Counterexample Rate,Zhang }`
+
 `-nanLogSkip,--nan-log-skip                   Flag to skip or not NaN values when computing trace measures decriptive statistics over the event log [Default: False] `
  
 `-nanTraceSubstitute,--nan-trace-substitute   Flag to substitute or not the NaN values when computing trace measures [Default: False] `
