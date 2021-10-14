@@ -125,8 +125,6 @@ Variant analysis specific parameters:
 
 `-differenceThreshold,--difference-threshold <number>   threshold for the difference of the variants constraints measurement to be considered relevant, default: 0.00`
 
-`-dfg,--dfg-structure <class>                          Data-structure to be used for DFGs representation. Options: {'graph','sparse'}. Default is: 'graph'`
-
 `-oKeep,--output-keep                                   keep irrelevant results in output`
 
 
